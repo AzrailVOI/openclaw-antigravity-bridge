@@ -1,0 +1,23 @@
+{
+  "listen_host": "<exact-private-ip-of-gpu-host>",
+  "listen_port": 18791,
+  "comfy_root": "<absolute-ComfyUI-directory-with-input-and-output>",
+  "comfy_port": 8188,
+  "state_dir": "<absolute-private-broker-state-directory-outside-ComfyUI>",
+  "certificate_file": "<absolute-TLS-certificate-file>",
+  "private_key_file": "<absolute-private-TLS-key-file>",
+  "gpu_index": 0,
+  "nvidia_smi": "<absolute-nvidia-smi-executable-or-omit-this-field>",
+  "tenants": [
+    {
+      "source_ip": "<exact-private-ip-of-client-a>",
+      "namespace": "OpenClawBroker-tenant-a",
+      "token_file": "<absolute-tenant-a-token-file>"
+    },
+    {
+      "source_ip": "<exact-private-ip-of-client-b>",
+      "namespace": "OpenClawBroker-tenant-b",
+      "token_file": "<absolute-tenant-b-token-file>"
+    }
+  ]
+}

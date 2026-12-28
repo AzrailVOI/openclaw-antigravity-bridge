@@ -1,0 +1,7 @@
+{
+  "broker_url": "https://<broker-ip-or-certificate-hostname>:18791",
+  "ca_file": "<absolute-pinned-CA-or-server-certificate-file>",
+  "token_file": "<absolute-only-this-tenant-token-file>",
+  "state_dir": "<absolute-this-instance-openclaw-state-directory>",
+  "output_dir_name": "Comfy-Image-Results"
+}
