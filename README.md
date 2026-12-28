@@ -79,8 +79,12 @@ Use the included systemd example with paths adjusted for your OS user. Keep the 
 
 ## Tests and compatibility
 
-`npm test` exercises request and response translation, tool allowlisting, image validation, authenticated key comparison and SSE syntax without contacting Google. Live deployment was verified with Antigravity CLI 1.6.4 and OpenClaw 2026.12.22; upstream protocol and model availability can change. Reference images and all model variants have not been independently end-to-end tested. This repository contains the portable adapter, not provider software, production credentials, server configurations or the separately registered ComfyUI integration.
+`npm test` exercises request and response translation, tool allowlisting, image validation, authenticated key comparison and SSE syntax without contacting Google. Live deployment was verified with Antigravity CLI 1.6.4 and OpenClaw 2026.12.22; upstream protocol and model availability can change. Reference images and all model variants have not been independently end-to-end tested. This repository contains the portable adapter, not provider software, production credentials, or private server configurations. The optional ComfyUI integration is documented below.
 
 ## Multiple Antigravity accounts
 
 The optional [account manager](account-manager/README.md) lets a Gateway administrator independently authorize several Google accounts through the official CLI and select their respective providers in OpenClaw. It adds ten offline tests, preserves the existing default during registration, and never automatically rotates accounts. Use separate Gateways and OS identities for untrusted users.
+
+## Optional local image generation
+
+The [ComfyUI MCP integration](comfy-mcp/README.md) connects separately configured OpenClaw instances to a private GPU host over authenticated TLS, with a bounded queue, per-instance isolation, local reference-image handling and scoped temporary-file cleanup. Offline tests and setup are documented in the module. The MCP client returns an image preview and local attachment path; native Android delivery requires the host’s separate managed-image mechanism and is not included in this module.
