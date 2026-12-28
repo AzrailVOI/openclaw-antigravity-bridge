@@ -1,0 +1,13 @@
+{
+  "name": "openclaw-antigravity-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local OpenAI-compatible adapter for Antigravity ACP",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node bridge.cjs",
+    "test": "node --test"
+  }
+}

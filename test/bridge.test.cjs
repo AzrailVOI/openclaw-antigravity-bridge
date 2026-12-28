@@ -1,0 +1,17 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {prepare,parse,sse,equal,models}=require('../bridge.cjs');
+const tool={type:'function',function:{name:'lookup',parameters:{type:'object',properties:{query:{type:'string'}}}}};
+const input={model:models[0],messages:[{role:'user',content:'hi'}]};
+test('plain text roundtrip',()=>{assert.equal(prepare(input).tools.length,0);assert.deepEqual(parse('hello',[]),{content:'hello',calls:[]});});
+test('unknown model rejected',()=>assert.throws(()=>prepare({...input,model:'other'}),{status:404}));
+test('attached image accepted',()=>{const p=prepare({...input,messages:[{role:'user',content:[{type:'image_url',image_url:{url:'data:image/png;base64,AAAA'}}]}]});assert.equal(p.blocks[1].mimeType,'image/png');});
+test('remote image rejected',()=>assert.throws(()=>prepare({...input,messages:[{role:'user',content:[{type:'image_url',image_url:{url:'https://example.com/image.png'}}]}]}),{status:400}));
+test('tool call translated',()=>{const r=parse(JSON.stringify({text:null,tool_calls:[{name:'lookup',arguments:{query:'test'}}]}),[tool]);assert.equal(r.calls[0].function.name,'lookup');assert.deepEqual(JSON.parse(r.calls[0].function.arguments),{query:'test'});});
+test('unknown tool rejected',()=>assert.throws(()=>parse('{"text":null,"tool_calls":[{"name":"unlisted","arguments":{}}]}',[tool]),{status:502}));
+test('malformed response rejected',()=>assert.throws(()=>parse('broken',[tool]),{status:502}));
+test('required tool enforced',()=>assert.throws(()=>parse('{"text":"answer","tool_calls":[]}',[tool],'required'),{status:502}));
+test('tools can be disabled',()=>assert.equal(prepare({...input,tools:[tool],tool_choice:'none'}).tools.length,0));
+test('authorization equality',()=>{assert.equal(equal('a','a'),true);assert.equal(equal('a','b'),false);assert.equal(equal('a','aa'),false);});
+test('SSE framing',()=>{let body='',status;const res={writeHead:s=>status=s,write:s=>body+=s,end:s=>body+=s};sse(res,'id',models[0],{content:'hello',calls:[]},{total_tokens:1},'end_turn');assert.equal(status,200);assert.match(body,/hello/);assert.match(body,/data: \[DONE\]/);});

@@ -1,0 +1,23 @@
+[Unit]
+Description=OpenClaw Antigravity local bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=openclaw
+Group=openclaw
+WorkingDirectory=/opt/openclaw-antigravity-bridge
+ExecStart=/usr/bin/node /opt/openclaw-antigravity-bridge/bridge.cjs
+Environment=AGY_HOME=/home/openclaw
+Environment=AGY_BRIDGE_KEY_FILE=/home/openclaw/.config/openclaw-antigravity-bridge/key
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+MemoryHigh=512M
+MemoryMax=768M
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target
