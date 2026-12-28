@@ -1,0 +1,11 @@
+# Local secrets, private configs and generated state must never be published
+*.key
+*.pem
+*.crt
+*.local.json
+broker-config.json
+client-config.json
+jobs/
+Comfy-Image-Results/
+__pycache__/
+.venv/
